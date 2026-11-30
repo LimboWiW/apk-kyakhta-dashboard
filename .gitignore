@@ -1,0 +1,4 @@
+__pycache__/
+shots/
+shots_local/
+*.pyc

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дашборд АПК Кяхтинского района — мониторинг ключевых показателей</title>
+<meta name="description" content="Дашборд для мониторинга ключевых показателей развития агропромышленного комплекса МО «Кяхтинский район» Республики Бурятия на основе открытых данных администрации района.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#23251f;--muted:#6b6d63;--line:#ddd7c8;--green:#3f6b3a;--wheat:#c8962e;--clay:#a4553a;--sky:#4b7a96;--up:#2f7d3a;--down:#b23b2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "PT Sans",Arial,sans-serif}
+header{background:var(--green);color:#f5f2e8;padding:22px 28px 18px;border-bottom:4px solid var(--wheat)}
+header h1{font:700 26px/1.2 "PT Serif",Georgia,serif;margin:0 0 6px}
+header p{margin:0;opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 28px;background:#e9e3d4;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000}
+nav button{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:4px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1280px;margin:0 auto;padding:22px 28px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);padding:12px 14px;border-radius:4px}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .v{font:700 24px "PT Serif",serif;margin:2px 0}
+.kpi .d{font-size:13px}
+.up{color:var(--up)}.down{color:var(--down)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.card h2{font:700 17px "PT Serif",serif;margin:0 0 10px}
+.card .note{color:var(--muted);font-size:13px;margin-top:8px}
+section{display:none}section.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#efe9db;font-weight:700}
+#map{height:420px;border-radius:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tools input,.tools select{padding:7px 10px;border:1px solid var(--line);border-radius:4px;font:inherit;background:#fff}
+.btn{background:var(--wheat);color:#fff;border:0;padding:8px 14px;border-radius:4px;cursor:pointer;font:inherit}
+.alert{background:#f6e3dc;border:1px solid #e2b9aa;padding:10px 14px;border-radius:4px;margin-bottom:16px}
+footer{max-width:1280px;margin:0 auto;padding:0 28px 30px;color:var(--muted);font-size:13px}
+footer a{color:var(--sky)}
+canvas{max-height:320px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Мониторинг развития АПК Кяхтинского района</h1>
+  <p>Ключевые показатели агропромышленного комплекса муниципального района по открытым данным · 2024 → 2025 → план 2026</p>
+</header>
+<nav id="nav">
+  <button data-s="overview" class="on">Обзор</button>
+  <button data-s="crops">Растениеводство</button>
+  <button data-s="livestock">Животноводство</button>
+  <button data-s="economy">Экономика и кадры</button>
+  <button data-s="plan">План 2026</button>
+  <button data-s="map">Карта</button>
+  <button data-s="data">Данные</button>
+</nav>
+<main>
+  <div class="kpis" id="kpis"></div>
+
+  <section id="overview" class="on">
+    <div class="alert" id="alert"></div>
+    <div class="grid">
+      <div class="card"><h2>Изменение показателей 2025 к 2024, %</h2><div style="height:520px"><canvas id="chDelta" style="max-height:none"></canvas></div><div class="note">Зелёный — рост, красный — снижение относительно 2024 г.</div></div>
+      <div class="card"><h2>Структура субъектов АПК</h2><canvas id="chStruct"></canvas></div>
+    </div>
+  </section>
+
+  <section id="crops">
+    <div class="grid">
+      <div class="card"><h2>Посевные площади, га</h2><canvas id="chArea"></canvas></div>
+      <div class="card"><h2>Судьба посевов зерновых 2025, га</h2><canvas id="chDrought"></canvas><div class="note">Почвенная засуха: погибло 4214 га, 400 га переведено в кормовые.</div></div>
+      <div class="card"><h2>Валовой сбор, ц</h2><canvas id="chHarvest"></canvas></div>
+      <div class="card"><h2>Урожайность 2025, ц/га</h2><canvas id="chYield"></canvas></div>
+    </div>
+  </section>
+
+  <section id="livestock">
+    <div class="grid">
+      <div class="card"><h2>Поголовье на 1 января, голов</h2><canvas id="chHerd"></canvas></div>
+      <div class="card"><h2>Производство продукции животноводства</h2><div id="tblProd"></div></div>
+    </div>
+  </section>
+
+  <section id="economy">
+    <div class="grid">
+      <div class="card"><h2>Финансовые показатели, млн руб.</h2><canvas id="chEco"></canvas></div>
+      <div class="card"><h2>Занятость в АПК, чел.</h2><canvas id="chJobs"></canvas></div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="grid">
+      <div class="card"><h2>Посевы: факт 2025 и план 2026, га</h2><canvas id="chPlan"></canvas><div class="note">Площадь зерновых снижается до 57,7% уровня 2025 г.: ООО «Улзыта» −1300 га, ООО АПО «Кяхтинское» −1850 га.</div></div>
+      <div class="card"><h2>Структура зерновых на 2026, га</h2><canvas id="chPlanGrain"></canvas></div>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="card"><h2>Территория района и сельхозорганизации</h2><div id="map"></div><div class="note">Метка — административный центр района г. Кяхта; круг показывает территорию ориентировочно.</div></div>
+  </section>
+
+  <section id="data">
+    <div class="card">
+      <h2>Реестр показателей</h2>
+      <div class="tools">
+        <input id="q" placeholder="Поиск показателя…">
+        <select id="grp"><option value="">Все разделы</option></select>
+        <button class="btn" id="csv">Скачать CSV</button>
+      </div>
+      <div id="tbl"></div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

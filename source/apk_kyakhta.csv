@@ -1,0 +1,54 @@
+section;code;indicator;unit;year;value;pct_prev;plan_next
+crops_area;grain;Зерновые всего;га;2025;7613;100.2;4390
+crops_area;wheat;Пшеница;га;2025;3878;100.1;2700
+crops_area;oats;Овёс;га;2025;1918.5;99.6;950
+crops_area;barley;Ячмень;га;2025;1791.5;100.2;720
+crops_area;triticale;Тритикале;га;2025;25;100;0
+crops_area;potato;Картофель;га;2025;487.5;102.3;487
+crops_area;veg;Овощи;га;2025;35.4;100;35.4
+crops_area;fodder;Кормовые;га;2025;3321;101.2;
+crops_harvest;grain;Зерновые всего;ц;2025;23949;21.8;
+crops_harvest;wheat;Пшеница;ц;2025;19926;;
+crops_harvest;oats;Овёс;ц;2025;3719;;
+crops_harvest;barley;Ячмень;ц;2025;173;;
+crops_harvest;triticale;Тритикале;ц;2025;131;;
+crops_harvest;potato;Картофель;ц;2025;75881;90.1;
+crops_harvest;veg;Овощи;ц;2025;8944.1;85.2;
+crops_harvest;fodder;Кормовые;ц;2025;15980;85.8;
+crops_yield;grain;Зерновые всего;ц/га;2025;7.9;;
+crops_yield;wheat;Пшеница;ц/га;2025;8.1;;
+crops_yield;oats;Овёс;ц/га;2025;5.9;;
+crops_yield;barley;Ячмень;ц/га;2025;6.2;;
+crops_yield;triticale;Тритикале;ц/га;2025;5.0;;
+crops_yield;potato;Картофель;ц/га;2025;148.2;;
+crops_yield;veg;Овощи;ц/га;2025;240.8;;
+crops_yield;fodder;Кормовые;ц/га;2025;10.6;;
+drought;lost;Погибло от засухи;га;2025;4214;;
+drought;fodder;Переведено в кормовые;га;2025;400;;
+drought;harvested;Убрано зерновых;га;2025;2999;;
+livestock;cattle;КРС;гол.;2025;31080;94;
+livestock;cows;в т.ч. коровы;гол.;2025;11402;95.6;
+livestock;sheep;Овцы и козы;гол.;2025;20444;61;
+livestock;pigs;Свиньи;гол.;2025;1358;75.8;
+livestock;horses;Лошади;гол.;2025;3701;103;
+production;meat;Мясо;ц;2025;32671;123;
+production;milk;Молоко;ц;2025;41820;89;
+production;milk_yield;Надой на фуражную корову;кг;2025;1861;87;
+production;eggs;Яйца;тыс. шт.;2025;1830;96;
+production;wool;Шерсть;ц;2025;557.2;107;
+production;honey;Мёд;ц;2025;290;90;
+economy;invest;Инвестиции в основной капитал;млн руб.;2025;49.69;106;
+economy;support;Господдержка АПК;млн руб.;2025;45.593;77.7;
+economy;food;Продукция пищевой промышленности;млн руб.;2025;223.37;101;
+economy;fairs;Выручка 13 ярмарок;млн руб.;2025;27.3;;
+economy;grant;Грант «Агростартап»;млн руб.;2025;12.588;;
+employment;lph;ЛПХ;чел.;2025;3711;;
+employment;kfh;К(Ф)Х и СХО;чел.;2025;144;;
+employment;food;Переработка;чел.;2025;80;;
+structure;sho;Сельхозорганизации;ед.;2025;4;;
+structure;kfh;К(Ф)Х;ед.;2025;52;;
+structure;lph;ЛПХ;ед.;2025;3711;;
+structure;spok;СПоК;ед.;2025;2;;
+structure;food;Пищевые предприятия;ед.;2025;19;;
+plan;rye;Рожь (план);га;2026;20;;
+plan;hay;Однолетние травы на сено (план);га;2026;1863;;
