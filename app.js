@@ -1,5 +1,5 @@
 // Дашборд АПК Кяхтинского района. Данные: data.json (открытые данные администрации района)
-const C = {green:'#3f6b3a', wheat:'#c8962e', clay:'#a4553a', sky:'#4b7a96', grey:'#b9b3a3', up:'#2f7d3a', down:'#b23b2c'};
+const C = {green:'#3f6b3a', wheat:'#c8962e', clay:'#a4553a', brown:'#6b4f3a', grey:'#b9b3a3', up:'#2f7d3a', down:'#b23b2c'};
 const fmt = (v, d = 0) => v == null ? '—' : Number(v).toLocaleString('ru-RU', {maximumFractionDigits: d});
 Chart.defaults.font.family = '"PT Sans", Arial, sans-serif';
 Chart.defaults.color = '#3a3c34';
@@ -80,7 +80,7 @@ function overview() {
     backgroundColor: items.map(i => i[1] >= 0 ? C.up : C.down)}],
     {indexAxis: 'y', maintainAspectRatio: false, scales: {x: {ticks: {callback: v => v + '%'}}, y: {ticks: {autoSkip: false}}}});
   const s = D.structure.filter(x => x[0] !== 'ЛПХ');
-  bar('chStruct', s.map(x => x[0]), [{label: 'Ед.', data: s.map(x => x[1]), backgroundColor: [C.green, C.wheat, C.sky, C.clay]}]);
+  bar('chStruct', s.map(x => x[0]), [{label: 'Ед.', data: s.map(x => x[1]), backgroundColor: [C.green, C.wheat, C.brown, C.clay]}]);
   document.querySelector('#chStruct').insertAdjacentHTML('afterend', `<div class="note">Кроме того, ${fmt(D.structure[2][1])} личных подсобных хозяйств.</div>`);
 }
 
@@ -96,7 +96,7 @@ function crops() {
     {label: '2024', data: h.map(c => c.harvest2024), backgroundColor: C.grey},
     {label: '2025', data: h.map(c => c.harvest), backgroundColor: C.wheat}]);
   const y = D.crops.slice(1);
-  bar('chYield', y.map(c => c.name), [{label: 'ц/га', data: y.map(c => c.yield), backgroundColor: C.sky}]);
+  bar('chYield', y.map(c => c.name), [{label: 'ц/га', data: y.map(c => c.yield), backgroundColor: C.brown}]);
 }
 
 function livestock() {
@@ -113,7 +113,7 @@ function economy() {
   bar('chEco', e.map(x => x.name), [
     {label: '2024', data: e.map(x => x.v2024), backgroundColor: C.grey},
     {label: '2025', data: e.map(x => x.v2025), backgroundColor: C.wheat}]);
-  donut('chJobs', D.employment.map(x => x[0]), D.employment.map(x => x[1]), [C.green, C.wheat, C.sky]);
+  donut('chJobs', D.employment.map(x => x[0]), D.employment.map(x => x[1]), [C.green, C.wheat, C.brown]);
 }
 
 function plan() {
@@ -122,11 +122,12 @@ function plan() {
   bar('chPlan', lab, [
     {label: 'Факт 2025', data: [c('Зерновые всего').area, c('Пшеница').area, c('Овёс').area, c('Ячмень').area, c('Картофель').area, c('Овощи').area], backgroundColor: C.grey},
     {label: 'План 2026', data: [p.grain, p.wheat, p.oats, p.barley, p.potato, p.veg], backgroundColor: C.green}]);
-  donut('chPlanGrain', ['Пшеница', 'Овёс', 'Ячмень', 'Рожь'], [p.wheat, p.oats, p.barley, p.rye], [C.wheat, C.green, C.sky, C.clay]);
+  donut('chPlanGrain', ['Пшеница', 'Овёс', 'Ячмень', 'Рожь'], [p.wheat, p.oats, p.barley, p.rye], [C.wheat, C.green, C.brown, C.clay]);
 }
 
 function map() {
   const m = L.map('map').setView(D.meta.center, 8);
+  m.attributionControl.setPrefix('Leaflet');
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap'}).addTo(m);
   L.marker(D.meta.center).addTo(m).bindPopup(
     `<b>г. Кяхта — центр района</b><br>СХО: 4, К(Ф)Х: 52, ЛПХ: 3711<br>Зерновые 2025: ${fmt(D.crops[0].area)} га<br>КРС: ${fmt(D.livestock[0].v2025)} гол.`).openPopup();
