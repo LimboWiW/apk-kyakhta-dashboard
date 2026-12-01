@@ -129,7 +129,7 @@ function map() {
   const m = L.map('map').setView(D.meta.center, 8);
   m.attributionControl.setPrefix('Leaflet');
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap'}).addTo(m);
-  L.marker(D.meta.center).addTo(m).bindPopup(
+  L.circleMarker(D.meta.center, {radius: 10, color: '#23251f', weight: 2, fillColor: C.green, fillOpacity: 1}).addTo(m).bindPopup(
     `<b>г. Кяхта — центр района</b><br>СХО: 4, К(Ф)Х: 52, ЛПХ: 3711<br>Зерновые 2025: ${fmt(D.crops[0].area)} га<br>КРС: ${fmt(D.livestock[0].v2025)} гол.`).openPopup();
   L.circle(D.meta.center, {radius: 45000, color: C.green, fillOpacity: .06}).addTo(m);
 }
